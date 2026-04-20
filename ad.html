@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FB Ads Masterclass — বাংলা গাইড</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fb: #1877F2;
+    --fb-dim: rgba(24,119,242,0.12);
+    --gold: #F5C400;
+    --pink: #FF4D6D;
+    --green: #00C896;
+    --orange: #FF7A2F;
+    --purple: #8B5CF6;
+    --dark: #080810;
+    --surface: #0F0F1A;
+    --card: #141422;
+    --card2: #1C1C2E;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #E2E2F0;
+    --muted: #6E6E8A;
+    --subtle: #3A3A52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  code, .mono { font-family: 'DM Mono', monospace; }
+
+  .prog {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--fb), var(--pink), var(--gold));
+    z-index: 999;
+    transition: width 0.05s;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(8,8,16,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 15px; font-weight: 700; color: var(--fb);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .dot {
+    width: 8px; height: 8px; background: var(--fb);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .nav-links { display: flex; gap: 4px; }
+  .nav-link {
+    padding: 6px 13px; font-size: 13px; color: var(--muted);
+    text-decoration: none; border-radius: 8px; transition: all 0.2s; font-weight: 500;
+  }
+  .nav-link:hover { color: var(--text); background: var(--card); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 120px 40px 80px; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 15% 40%, rgba(24,119,242,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 350px at 85% 20%, rgba(255,77,109,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 70% 80%, rgba(0,200,150,0.08) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .hero-inner { position: relative; max-width: 900px; width: 100%; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--fb); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+  .hero-eyebrow .tag {
+    background: var(--fb-dim); border: 1px solid rgba(24,119,242,0.35);
+    padding: 5px 12px; border-radius: 100px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 76px); font-weight: 700;
+    line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+  .hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--fb); }
+
+  .hero-desc {
+    font-size: 17px; color: var(--muted); max-width: 600px;
+    line-height: 1.8; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.3s forwards;
+  }
+
+  .hero-stats {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-size: 26px; font-weight: 700; color: var(--text);
+    font-family: 'DM Mono', monospace; letter-spacing: -1px;
+  }
+  .stat-num span { color: var(--fb); }
+  .stat-label { font-size: 12px; color: var(--muted); }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.7s ease 0.6s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(0.5); opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CHAPTER NAV */
+  .chapters {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--surface); overflow-x: auto; scrollbar-width: none;
+  }
+  .chapters::-webkit-scrollbar { display: none; }
+  .chapters-inner { display: flex; padding: 0 40px; min-width: max-content; }
+  .ch-link {
+    padding: 18px 22px; font-size: 13px; font-weight: 500; color: var(--muted);
+    text-decoration: none; border-bottom: 2px solid transparent;
+    transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+  }
+  .ch-link:hover { color: var(--text); border-bottom-color: var(--fb); }
+  .ch-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--subtle); }
+
+  /* SECTION */
+  .section { max-width: 1060px; margin: 0 auto; padding: 90px 40px; }
+  .ch-header { margin-bottom: 56px; }
+  .ch-label {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .ch-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border2); }
+  .ch-title {
+    font-size: clamp(28px, 4vw, 50px); font-weight: 700;
+    letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 14px;
+  }
+  .ch-sub { font-size: 15px; color: var(--muted); max-width: 540px; line-height: 1.75; }
+  .divider { height: 1px; background: var(--border); max-width: 1060px; margin: 0 auto; }
+
+  /* BANGLA SUMMARY BOX */
+  .bn-box {
+    background: linear-gradient(135deg, rgba(24,119,242,0.06), rgba(139,92,246,0.04));
+    border: 1px solid rgba(24,119,242,0.2);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 36px;
+    font-size: 14px; line-height: 1.8; color: #b8c8f0;
+  }
+  .bn-box .bn-title {
+    font-size: 13px; font-weight: 600; color: var(--fb);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── BUYING TYPES ── */
+  .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:640px) { .types-grid { grid-template-columns: 1fr; } }
+
+  .type-card {
+    border-radius: 16px; border: 1px solid var(--border);
+    padding: 32px; background: var(--card);
+    transition: transform 0.3s, border-color 0.3s; overflow: hidden;
+  }
+  .type-card:hover { transform: translateY(-3px); }
+  .type-card.auction { border-top: 2px solid var(--fb); }
+  .type-card.reserved { border-top: 2px solid var(--gold); }
+  .type-card:hover.auction { border-color: var(--fb); }
+  .type-card:hover.reserved { border-color: var(--gold); }
+
+  .type-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+  .type-title { font-size: 20px; font-weight: 700; }
+  .type-chip {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 1px; padding: 4px 9px; border-radius: 6px; font-weight: 500;
+  }
+  .auction .type-chip { background: var(--fb-dim); color: var(--fb); }
+  .reserved .type-chip { background: rgba(245,196,0,0.12); color: var(--gold); }
+
+  .type-bn { font-size: 13px; color: #a0b4d8; margin-bottom: 16px; line-height: 1.7; font-style: italic; }
+  .type-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+
+  .type-specs { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .spec-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 15px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); min-width: 100px; flex-shrink: 0; padding-top: 1px; }
+  .spec-val { color: var(--text); line-height: 1.5; font-size: 13px; }
+  .spec-bn { font-size: 11px; color: #7090b8; margin-top: 2px; display: block; }
+
+  .annotation {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,196,0,0.07); border: 1px solid rgba(245,196,0,0.2);
+    border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--gold); margin-top: 14px;
+  }
+  .annotation.blue { background: var(--fb-dim); border-color: rgba(24,119,242,0.25); color: #90b8f8; }
+
+  /* ── FREQUENCY CONTROL ── */
+  .freq-section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; margin-top: 24px;
+  }
+  .freq-head {
+    background: linear-gradient(90deg, rgba(139,92,246,0.1), var(--card));
+    border-left: 3px solid var(--purple);
+    padding: 22px 28px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .freq-head-left h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .freq-head-left p { font-size: 13px; color: var(--muted); }
+  .freq-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+    padding: 5px 12px; border-radius: 6px;
+    background: rgba(139,92,246,0.15); color: var(--purple);
+  }
+  .freq-body { display: grid; grid-template-columns: 1fr 1fr; }
+  @media(max-width:640px) { .freq-body { grid-template-columns: 1fr; } }
+
+  .freq-col { padding: 24px 28px; }
+  .freq-col:first-child { border-right: 1px solid var(--border); }
+  .freq-col-title { font-size: 13px; font-weight: 600; margin-bottom: 14px; color: var(--purple); }
+
+  .freq-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+  .freq-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; margin-top: 7px; }
+  .freq-item-text { color: var(--text); }
+  .freq-item-text small { color: var(--muted); font-size: 12px; display: block; }
+
+  .freq-caps {
+    background: rgba(139,92,246,0.05); border: 1px solid rgba(139,92,246,0.15);
+    border-radius: 10px; margin: 0 28px 24px; overflow: hidden;
+  }
+  .freq-cap-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 16px; border-bottom: 1px solid rgba(139,92,246,0.1); font-size: 13px;
+  }
+  .freq-cap-row:last-child { border-bottom: none; }
+  .freq-cap-num {
+    font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500;
+    color: var(--purple); min-width: 36px;
+  }
+  .freq-cap-label { flex: 1; color: var(--text); }
+  .freq-cap-bn { font-size: 11px; color: #7090b8; }
+  .freq-cap-use { font-size: 11px; color: var(--muted); text-align: right; min-width: 80px; }
+
+  /* ── OBJECTIVES ── */
+  .obj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media(max-width:768px) { .obj-grid { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:480px) { .obj-grid { grid-template-columns: 1fr; } }
+
+  .obj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; transition: all 0.25s; overflow: hidden;
+  }
+  .obj-card:hover { transform: translateY(-3px); border-color: var(--border2); }
+  .obj-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; margin-bottom: 12px;
+  }
+  .obj-card.awareness .obj-icon { background: var(--fb-dim); }
+  .obj-card.traffic .obj-icon { background: rgba(0,200,150,0.12); }
+  .obj-card.engagement .obj-icon { background: rgba(255,77,109,0.12); }
+  .obj-card.leads .obj-icon { background: rgba(245,196,0,0.12); }
+  .obj-card.apppro .obj-icon { background: rgba(139,92,246,0.12); }
+  .obj-card.sales .obj-icon { background: rgba(255,122,47,0.12); }
+
+  .obj-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .obj-bn { font-size: 12px; color: #7090b8; margin-bottom: 8px; font-style: italic; }
+  .obj-metric { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .obj-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .obj-desc-bn { font-size: 12px; color: #7090b8; line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+  .obj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .obj-tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); }
+
+  /* Objective selector */
+  .obj-selector {
+    margin-top: 36px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 30px;
+  }
+  .obj-sel-q { font-size: 15px; font-weight: 600; margin-bottom: 18px; color: var(--text); }
+  .obj-sel-options { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sel-btn {
+    padding: 10px 17px; border: 1px solid var(--border); border-radius: 10px;
+    background: none; color: var(--muted); font-size: 13px;
+    font-family: 'Hind Siliguri', sans-serif; cursor: pointer; transition: all 0.2s;
+  }
+  .sel-btn:hover { border-color: var(--fb); color: var(--text); }
+  .sel-btn.active { border-color: var(--fb); background: var(--fb-dim); color: var(--fb); font-weight: 600; }
+  .sel-result {
+    margin-top: 18px; padding: 15px 18px;
+    background: rgba(24,119,242,0.06); border: 1px solid rgba(24,119,242,0.2);
+    border-radius: 10px; font-size: 14px; color: var(--text); display: none; line-height: 1.7;
+  }
+  .sel-result.show { display: block; }
+
+  /* ── STRUCTURE ── */
+  .layers { display: flex; flex-direction: column; gap: 16px; }
+  .layer { border-radius: 16px; border: 1px solid var(--border); overflow: hidden; transition: all 0.3s; }
+  .layer:hover { border-color: var(--border2); }
+  .layer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 30px; cursor: pointer; user-select: none;
+  }
+  .layer.campaign { background: linear-gradient(90deg, rgba(24,119,242,0.08), var(--card)); border-left: 3px solid var(--fb); }
+  .layer.adset { background: linear-gradient(90deg, rgba(255,77,109,0.08), var(--card)); border-left: 3px solid var(--pink); }
+  .layer.ad { background: linear-gradient(90deg, rgba(0,200,150,0.08), var(--card)); border-left: 3px solid var(--green); }
+  .layer-left { display: flex; align-items: center; gap: 14px; }
+  .layer-index {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500; flex-shrink: 0;
+  }
+  .campaign .layer-index { background: rgba(24,119,242,0.2); color: var(--fb); }
+  .adset .layer-index { background: rgba(255,77,109,0.2); color: var(--pink); }
+  .ad .layer-index { background: rgba(0,200,150,0.2); color: var(--green); }
+  .layer-name { font-size: 17px; font-weight: 700; }
+  .layer-tagline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .layer-toggle {
+    width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 16px; transition: transform 0.3s; flex-shrink: 0;
+  }
+  .layer.open .layer-toggle { transform: rotate(180deg); }
+  .layer-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .layer.open .layer-body { max-height: 1400px; }
+  .layer-body-inner {
+    padding: 0 30px 26px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px;
+  }
+  .setting-pill {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 15px; font-size: 13px;
+  }
+  .setting-key { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .setting-val { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .setting-bn { font-size: 11px; color: #7090b8; line-height: 1.5; margin-top: 4px; font-style: italic; }
+  .arrow-connector { text-align: center; color: var(--subtle); font-size: 20px; padding: 4px 0; }
+
+  /* CALLOUT */
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 15px 18px; border-radius: 10px; font-size: 13px; line-height: 1.65; margin-top: 22px;
+  }
+  .callout.tip { background: rgba(0,200,150,0.07); border: 1px solid rgba(0,200,150,0.2); color: #a3f0d9; }
+  .callout.warn { background: rgba(245,196,0,0.07); border: 1px solid rgba(245,196,0,0.2); color: #f5e080; }
+  .callout.info { background: rgba(24,119,242,0.07); border: 1px solid rgba(24,119,242,0.2); color: #90b8f8; }
+  .callout-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── CBO ── */
+  .cbo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  @media(max-width:640px) { .cbo-grid { grid-template-columns: 1fr; } }
+
+  .cbo-card {
+    border-radius: 16px; border: 1px solid var(--border); background: var(--card);
+    overflow: hidden; transition: transform 0.3s;
+  }
+  .cbo-card:hover { transform: translateY(-3px); }
+  .cbo-head { padding: 22px 26px 18px; border-bottom: 1px solid var(--border); }
+  .cbo-mode { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .cbo-card.without .cbo-mode { color: var(--pink); }
+  .cbo-card.with .cbo-mode { color: var(--green); }
+  .cbo-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+  .cbo-sub { font-size: 13px; color: var(--muted); }
+  .cbo-bn { font-size: 12px; color: #7090b8; margin-top: 6px; font-style: italic; line-height: 1.6; }
+
+  .cbo-visual { padding: 18px 26px; border-bottom: 1px solid var(--border); }
+  .vis-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .budget-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+  .budget-row:last-child { margin-bottom: 0; }
+  .b-label { font-family: 'DM Mono', monospace; width: 60px; color: var(--muted); flex-shrink: 0; font-size: 11px; }
+  .b-track { flex: 1; height: 10px; background: rgba(255,255,255,0.05); border-radius: 100px; overflow: hidden; }
+  .b-fill { height: 100%; border-radius: 100px; }
+  .b-amount { font-family: 'DM Mono', monospace; width: 36px; text-align: right; color: var(--text); font-size: 11px; }
+
+  .cbo-points { padding: 18px 26px; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .cbo-point { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.6; }
+  .cbo-point .indicator {
+    width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+    margin-top: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px;
+  }
+  .without .indicator { background: rgba(255,77,109,0.15); color: var(--pink); }
+  .with .indicator { background: rgba(0,200,150,0.15); color: var(--green); }
+
+  /* TABLE */
+  .comp-table { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .comp-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .comp-table th { padding: 13px 18px; text-align: left; background: rgba(255,255,255,0.03); font-weight: 600; font-size: 12px; }
+  .comp-table th:not(:first-child) { text-align: center; }
+  .comp-table th.pink-h { color: var(--pink); }
+  .comp-table th.green-h { color: var(--green); }
+  .comp-table td { padding: 12px 18px; border-top: 1px solid var(--border); color: var(--text); }
+  .comp-table td:not(:first-child) { text-align: center; }
+  .comp-table td:first-child { color: var(--muted); font-size: 12px; }
+  .comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+  .badge-pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-family: 'DM Mono', monospace; }
+  .badge-green { background: rgba(0,200,150,0.12); color: var(--green); }
+  .badge-pink { background: rgba(255,77,109,0.12); color: var(--pink); }
+  .badge-muted { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+  /* ── QUIZ ── */
+  .quiz-shell { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .quiz-top {
+    padding: 22px 30px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .quiz-meta { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .quiz-progress-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; flex: 1; max-width: 200px; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--fb), var(--pink)); border-radius: 100px; transition: width 0.4s ease; }
+  .quiz-body { padding: 34px 30px; }
+  .q-text { font-size: 17px; font-weight: 600; line-height: 1.55; margin-bottom: 10px; }
+  .q-bn { font-size: 14px; color: #7090b8; line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+  .q-opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
+  .q-opt {
+    display: flex; align-items: flex-start; gap: 13px; padding: 14px 18px;
+    border: 1px solid var(--border); border-radius: 12px; cursor: pointer;
+    transition: all 0.2s; text-align: left; background: none; color: var(--text);
+    font-size: 13px; font-family: 'Hind Siliguri', sans-serif; width: 100%; line-height: 1.5;
+  }
+  .q-opt:hover { border-color: var(--border2); background: rgba(255,255,255,0.03); }
+  .q-opt.correct { border-color: var(--green); background: rgba(0,200,150,0.08); color: var(--green); }
+  .q-opt.wrong { border-color: var(--pink); background: rgba(255,77,109,0.08); color: var(--pink); }
+  .q-opt-letter {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--muted); margin-top: 1px;
+  }
+  .q-feedback { padding: 13px 17px; border-radius: 10px; font-size: 13px; line-height: 1.65; display: none; margin-bottom: 18px; }
+  .q-feedback.show { display: block; }
+  .q-feedback.win { background: rgba(0,200,150,0.07); border: 1px solid rgba(0,200,150,0.25); color: #a3f0d9; }
+  .q-feedback.fail { background: rgba(255,77,109,0.07); border: 1px solid rgba(255,77,109,0.25); color: #ffaab8; }
+  .q-actions { display: flex; align-items: center; justify-content: space-between; }
+  .q-score-text { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--muted); }
+  .btn-next {
+    padding: 11px 22px; background: var(--fb); border: none; border-radius: 10px;
+    color: #fff; font-size: 13px; font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600; cursor: pointer; transition: background 0.2s; display: none;
+  }
+  .btn-next:hover { background: #1461cc; }
+  .btn-next.show { display: block; }
+  .quiz-result { text-align: center; padding: 56px 30px; }
+  .result-score-ring {
+    width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 22px; background: rgba(245,196,0,0.05);
+  }
+  .result-num { font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 500; color: var(--gold); line-height: 1; }
+  .result-denom { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .result-msg { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .result-sub { font-size: 14px; color: var(--muted); }
+  .btn-retry {
+    margin-top: 22px; padding: 11px 26px; border: 1px solid var(--border2);
+    border-radius: 10px; background: none; color: var(--text);
+    font-size: 13px; font-family: 'Hind Siliguri', sans-serif; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-retry:hover { background: rgba(255,255,255,0.05); }
+
+  footer {
+    text-align: center; padding: 56px 24px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+  }
+  footer a { color: var(--fb); text-decoration: none; }
+
+  @media(max-width:768px) {
+    nav { padding: 14px 18px; }
+    .nav-links { display: none; }
+    .section { padding: 64px 18px; }
+    .hero { padding: 96px 20px 56px; }
+    .quiz-body { padding: 22px 18px; }
+    .quiz-top { padding: 15px 18px; }
+    .layer-head { padding: 18px 18px; }
+    .layer-body-inner { padding: 0 18px 20px; }
+    .freq-body { grid-template-columns: 1fr; }
+    .freq-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+    .freq-caps { margin: 0 18px 18px; }
+  }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+  .hero, .section, nav, .chapters { position: relative; z-index: 1; }
+
+  .hl-blue { color: var(--fb); }
+  .hl-gold { color: var(--gold); }
+  .hl-green { color: var(--green); }
+  .hl-pink { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    FB Ads মাস্টারক্লাস
+  </div>
+  <div class="nav-links">
+    <a href="#types" class="nav-link">Buying Types</a>
+    <a href="#frequency" class="nav-link">Frequency</a>
+    <a href="#objectives" class="nav-link">Objectives</a>
+    <a href="#structure" class="nav-link">Structure</a>
+    <a href="#cbo" class="nav-link">CBO</a>
+    <a href="#quiz" class="nav-link">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="tag">বাংলা গাইড · সহজ ভাষায়</span>
+    </div>
+    <h1>Facebook Ads শেখো<br><em>সহজে</em>, বুঝে,<br>আত্মবিশ্বাসের সাথে।</h1>
+    <p class="hero-desc">Buying Types, Frequency Control, ৬টি Objectives, ৩-লেয়ার Campaign Structure এবং CBO — সব কিছু সহজ বাংলায়। Technical term গুলো English-ই থাকবে, কিন্তু ব্যাখ্যা একদম সহজ।</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2<span>×</span></div>
+        <div class="stat-label">Buying Types</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6<span>×</span></div>
+        <div class="stat-label">Ad Objectives</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3<span>×</span></div>
+        <div class="stat-label">Campaign Layers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6<span>×</span></div>
+        <div class="stat-label">Quiz Questions</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    নিচে স্ক্রল করো
+  </div>
+</section>
+
+<!-- CHAPTER NAV -->
+<div class="chapters">
+  <div class="chapters-inner">
+    <a href="#types" class="ch-link"><span class="ch-num">01 /</span> Buying Types</a>
+    <a href="#frequency" class="ch-link"><span class="ch-num">02 /</span> Frequency Control</a>
+    <a href="#objectives" class="ch-link"><span class="ch-num">03 /</span> Objectives</a>
+    <a href="#structure" class="ch-link"><span class="ch-num">04 /</span> 3-Layer Structure</a>
+    <a href="#cbo" class="ch-link"><span class="ch-num">05 /</span> CBO</a>
+    <a href="#quiz" class="ch-link"><span class="ch-num">06 /</span> Quiz</a>
+  </div>
+</div>
+
+<!-- ── CH 01: BUYING TYPES ── -->
+<section class="section" id="types">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 01</div>
+    <h2 class="ch-title">২টি Campaign Buying Type</h2>
+    <p class="ch-sub">Campaign বানানোর আগেই Facebook জিজ্ঞেস করে — তুমি কীভাবে ad inventory কিনতে চাও? এই দুটো option তোমার পুরো cost structure ঠিক করে দেয়।</p>
+  </div>
+
+  <div class="bn-box">
+    <div class="bn-title">🇧🇩 সহজ কথায়</div>
+    <strong>Auction</strong> মানে — প্রতিটা ad দেখানোর জন্য real-time নিলাম হয়। যে advertiser জেতে, সে-ই দেখায়। <strong>Reserved</strong> মানে — আগে থেকে নির্দিষ্ট দামে নির্দিষ্ট impression "বুক" করে রাখা, ঠিক TV-তে টাইম স্লট কেনার মতো।
+  </div>
+
+  <div class="types-grid">
+    <!-- AUCTION -->
+    <div class="type-card auction">
+      <div class="type-header">
+        <div class="type-title">🏆 Auction</div>
+        <div class="type-chip">DEFAULT</div>
+      </div>
+      <div class="type-bn">৯৯% advertiser এটাই ব্যবহার করে। শুরু এখান থেকেই করো।</div>
+      <p class="type-desc">Real-time bidding — প্রতিটা impression-এর জন্য নিলাম হয়। Facebook-এর algorithm ঠিক করে কে জিতবে: Bid × Estimated Action Rate × Ad Quality। জিতলেই শুধু টাকা কাটে।</p>
+      <div class="type-specs">
+        <div class="spec-row">
+          <span class="spec-key">Budget control</span>
+          <span class="spec-val">Daily বা Lifetime — যেকোনো সময় পরিবর্তন করা যায়
+            <span class="spec-bn">যেকোনো সময় বাড়ানো-কমানো সম্ভব</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Cost type</span>
+          <span class="spec-val">Variable CPM/CPC — competition অনুযায়ী ওঠানামা করে
+            <span class="spec-bn">Fixed না, বাজারের উপর নির্ভর করে</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Delivery</span>
+          <span class="spec-val">Guaranteed volume নেই — goal অনুযায়ী optimize হয়
+            <span class="spec-bn">কতটুকু দেখাবে নিশ্চিত না, কিন্তু সেরা result খোঁজে</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Min. spend</span>
+          <span class="spec-val">~$1/day (ad type ভেদে ভিন্ন)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Objectives</span>
+          <span class="spec-val">সব ৬টি objective ব্যবহার করা যায়</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Bid strategies</span>
+          <span class="spec-val">Lowest Cost, Cost Cap, Bid Cap, Min ROAS</span>
+        </div>
+      </div>
+      <div class="annotation blue">💡 নতুন হলে এটা দিয়েই শুরু করো।</div>
+    </div>
+
+    <!-- RESERVED -->
+    <div class="type-card reserved">
+      <div class="type-header">
+        <div class="type-title">📅 Reserved</div>
+        <div class="type-chip">BRAND ONLY</div>
+      </div>
+      <div class="type-bn">বড় brand-এর জন্য, TV campaign-এর সাথে মিলিয়ে ব্যবহার করা হয়।</div>
+      <p class="type-desc">TV-তে ad slot কেনার মতো। Fixed CPM-এ নির্দিষ্ট impression guarantee করা হয়। Auction নেই, নিলাম নেই — আগেই সব ঠিক করা।</p>
+      <div class="type-specs">
+        <div class="spec-row">
+          <span class="spec-key">Pricing model</span>
+          <span class="spec-val">Fixed CPM — আগেই দাম ঠিক করা
+            <span class="spec-bn">Campaign চালানোর আগেই rate নির্ধারিত</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Delivery</span>
+          <span class="spec-val">Guaranteed impression — নিশ্চিত delivery
+            <span class="spec-bn">বুক করা impression নিশ্চিতভাবে দেখাবে</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Min. spend</span>
+          <span class="spec-val">অনেক বেশি — সাধারণত হাজার হাজার ডলার</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Objectives</span>
+          <span class="spec-val">শুধুমাত্র Awareness এবং Engagement
+            <span class="spec-bn">মাত্র ২টি objective — Sales বা Lead নয়</span>
+          </span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Format support</span>
+          <span class="spec-val">In-stream video, Facebook Feed (সীমিত)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Flexibility</span>
+          <span class="spec-val">কম — booking-এর পরে পরিবর্তন কঠিন
+            <span class="spec-bn">একবার বুক করলে বদলানো সহজ না</span>
+          </span>
+        </div>
+      </div>
+      <div class="annotation">📺 TV বা OOH campaign-এর সাথে coordinate করতে সেরা।</div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:24px;">
+    <span class="callout-icon">✏️</span>
+    <div><strong>সংশোধন নোট:</strong> Reserved buying type-এ শুধু <strong>Awareness</strong> ও <strong>Engagement</strong> — এই ২টি objective available। Traffic, Leads, App Promotion বা Sales পাওয়া যায় না।</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CH 02: FREQUENCY CONTROL ── -->
+<section class="section" id="frequency">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 02</div>
+    <h2 class="ch-title">Frequency Control</h2>
+    <p class="ch-sub">একই মানুষকে কতবার ad দেখাবে — এটা control করার feature। জানা না থাকলে একই user বারবার দেখতে পাবে এবং ad fatigue তৈরি হবে।</p>
+  </div>
+
+  <div class="bn-box">
+    <div class="bn-title">🇧🇩 সহজ কথায়</div>
+    Frequency মানে — একজন মানুষ কতবার তোমার ad দেখল। <strong>Frequency Cap</strong> দিয়ে সেটা limit করা যায়। যেমন: "৭ দিনে সর্বোচ্চ ২ বার"। এটা না থাকলে একজন user ১০-২০ বারও দেখতে পারে, যা brand-এর জন্য ক্ষতিকর।
+  </div>
+
+  <div class="freq-section">
+    <div class="freq-head">
+      <div class="freq-head-left">
+        <h3>🔄 Frequency Control — সম্পূর্ণ গাইড</h3>
+        <p>Ad Set level-এ control করা হয় | Auction ও Reserved উভয়ে available</p>
+      </div>
+      <div class="freq-badge">AD SET LEVEL</div>
+    </div>
+
+    <div class="freq-body">
+      <div class="freq-col">
+        <div class="freq-col-title">📌 Frequency Control কী এবং কীভাবে কাজ করে</div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Frequency</strong> = একজন unique user কতবার তোমার ad দেখেছে
+            <small>উদাহরণ: Frequency 3.5 মানে গড়ে সবাই ৩.৫ বার দেখেছে</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Frequency Cap</strong> = সর্বোচ্চ কতবার দেখানো যাবে তার limit
+            <small>নির্দিষ্ট time window-এর মধ্যে per-user limit সেট করা হয়</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Ad Fatigue</strong> এড়ানো — বেশি দেখলে মানুষ বিরক্ত হয়, hide করে বা negative feedback দেয়
+            <small>এটা ad quality score কমিয়ে দেয় ও CPM বাড়িয়ে দেয়</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            Frequency Cap শুধু তখনই available যখন optimization goal <strong>Reach</strong> বা <strong>Impressions</strong>
+            <small>Conversion optimize করলে FB নিজেই frequency manage করে</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Reserved buying type-এ</strong> Frequency Cap আরও specific — impression guarantee-র অংশ হিসেবে কাজ করে
+            <small>Reach & Frequency buying tool ব্যবহার করে predictable delivery হয়</small>
+          </div>
+        </div>
+      </div>
+      <div class="freq-col">
+        <div class="freq-col-title">⚙️ Frequency Cap সেটিং অপশন</div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Time window</strong> নির্ধারণ করতে হয়: Daily, Weekly, বা Custom (১–৩০ দিন)
+            <small>কোন সময়ের মধ্যে কতবার — দুটোই ঠিক করতে হয়</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            <strong>Impression limit</strong> সেট করো — ওই সময়ে সর্বোচ্চ কতবার
+            <small>Limit পেরিয়ে গেলে ওই user-কে আর দেখানো হবে না</small>
+          </div>
+        </div>
+        <div class="freq-item">
+          <div class="freq-dot"></div>
+          <div class="freq-item-text">
+            Multiple ads থাকলে per-ad frequency ও overall frequency আলাদাভাবে track হয়
+            <small>Campaign-এর মোট frequency ও individual ad-এর frequency ভিন্ন</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="freq-caps">
+      <div style="padding:14px 18px 10px; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:1px;">সাধারণ Recommended Frequency Cap — Use Case অনুযায়ী</div>
+      <div class="freq-cap-row">
+        <div class="freq-cap-num">1–2</div>
+        <div class="freq-cap-label">প্রতি সপ্তাহে <span style="color:var(--purple)">Awareness campaign</span>-এর জন্য
+          <div class="freq-cap-bn">Brand নতুন, মানুষকে চেনাচ্ছো — বেশি দেখানোর দরকার নেই</div>
+        </div>
+        <div class="freq-cap-use">Low frequency</div>
+      </div>
+      <div class="freq-cap-row">
+        <div class="freq-cap-num">3–5</div>
+        <div class="freq-cap-label">প্রতি সপ্তাহে <span style="color:var(--purple)">Retargeting / Consideration</span>-এর জন্য
+          <div class="freq-cap-bn">আগ্রহী user-দের বারবার দেখিয়ে সিদ্ধান্ত নিতে সাহায্য করা</div>
+        </div>
+        <div class="freq-cap-use">Medium frequency</div>
+      </div>
+      <div class="freq-cap-row">
+        <div class="freq-cap-num">7+</div>
+        <div class="freq-cap-label">প্রতি সপ্তাহে হলে ⚠️ সাবধান — <span style="color:var(--pink)">Ad Fatigue-এর ঝুঁকি</span>
+          <div class="freq-cap-bn">এত বেশি দেখালে মানুষ বিরক্ত হয়, negative feedback বাড়ে</div>
+        </div>
+        <div class="freq-cap-use">High risk</div>
+      </div>
+      <div class="freq-cap-row">
+        <div class="freq-cap-num">★</div>
+        <div class="freq-cap-label"><strong>Reserved buying-এ</strong> — Reach & Frequency Tool ব্যবহার করো
+          <div class="freq-cap-bn">Pre-booked campaign-এ frequency পুরোপুরি predictable হয়</div>
+        </div>
+        <div class="freq-cap-use">Reserved only</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top:0;">
+    <span class="callout-icon">💡</span>
+    <div><strong>Pro tip:</strong> Ads Manager-এ Frequency column যোগ করো এবং কোনো ad set-এ frequency ৪ ছাড়ালে creative refresh করো অথবা audience বাড়াও। High frequency + declining CTR = ad fatigue signal।</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CH 03: OBJECTIVES ── -->
+<section class="section" id="objectives">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 03</div>
+    <h2 class="ch-title">৬টি Campaign Objective</h2>
+    <p class="ch-sub">Objective শুধু label না — এটাই Facebook-কে বলে কোন ধরনের মানুষকে target করতে হবে এবং auction-এ কোন event-এর জন্য optimize করতে হবে।</p>
+  </div>
+
+  <div class="bn-box">
+    <div class="bn-title">🇧🇩 সহজ কথায়</div>
+    Objective মানে তোমার campaign-এর <strong>লক্ষ্য</strong>। তুমি কী চাও — brand পরিচিত করতে, website-এ visitor আনতে, lead collect করতে, নাকি সরাসরি product বেচতে? Facebook এটা দেখেই ঠিক করে কাদের কাছে ad দেখাবে।
+  </div>
+
+  <div class="obj-grid">
+    <div class="obj-card awareness">
+      <div class="obj-icon">📣</div>
+      <div class="obj-name">Awareness</div>
+      <div class="obj-bn">সচেতনতা তৈরি করা</div>
+      <div class="obj-metric">Optimizes → Reach / Impressions / ThruPlay</div>
+      <p class="obj-desc">Broadest possible audience-এ push করে। Facebook এমন users target করে যারা বারবার ad দেখলেও লুকায় না।</p>
+      <p class="obj-desc-bn">Brand নতুন? মানুষ তোমাকে চেনে না? এখান থেকে শুরু করো। যত বেশি মানুষের কাছে পৌঁছাবে তত ভালো।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">Brand Recall Lift</span>
+        <span class="obj-tag">Video Views</span>
+        <span class="obj-tag">Reach</span>
+        <span class="obj-tag">Reserved ✓</span>
+      </div>
+    </div>
+
+    <div class="obj-card traffic">
+      <div class="obj-icon">🚦</div>
+      <div class="obj-name">Traffic</div>
+      <div class="obj-bn">ওয়েবসাইটে ভিজিটর আনা</div>
+      <div class="obj-metric">Optimizes → Link Clicks / Landing Page Views</div>
+      <p class="obj-desc">Link click করে page load হওয়া পর্যন্ত থাকে এমন users খোঁজে। LPV সবসময় Link Clicks-এর চেয়ে ভালো।</p>
+      <p class="obj-desc-bn">Website-এ মানুষ পাঠাতে চাও? LPV (Landing Page Views) বেছে নাও — এটা শুধু click না, সত্যিকারের visitor গোনে।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">Link Clicks</span>
+        <span class="obj-tag">Landing Page Views</span>
+        <span class="obj-tag">Messenger</span>
+      </div>
+    </div>
+
+    <div class="obj-card engagement">
+      <div class="obj-icon">💬</div>
+      <div class="obj-name">Engagement</div>
+      <div class="obj-bn">পোস্টে interaction বাড়ানো</div>
+      <div class="obj-metric">Optimizes → Reactions / Comments / DMs / Follows</div>
+      <p class="obj-desc">React, share বা DM করার সম্ভাবনা বেশি এমন মানুষ খোঁজে। Sub-goal গুরুত্বপূর্ণ — ভিন্ন sub-goal ভিন্ন audience টানে।</p>
+      <p class="obj-desc-bn">Post-এ like, comment, share চাও? এই objective। কিন্তু sub-goal সঠিক বেছে নাও — Video Views, Post Engagement, Messaging আলাদা।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">Post Reactions</span>
+        <span class="obj-tag">Comments</span>
+        <span class="obj-tag">Shares</span>
+        <span class="obj-tag">Follows</span>
+        <span class="obj-tag">Reserved ✓</span>
+      </div>
+    </div>
+
+    <div class="obj-card leads">
+      <div class="obj-icon">📋</div>
+      <div class="obj-name">Leads</div>
+      <div class="obj-bn">লিড সংগ্রহ করা</div>
+      <div class="obj-metric">Optimizes → Form Submissions / Conversions</div>
+      <p class="obj-desc">Lead form complete করার ইতিহাস আছে এমন users target করে। Instant Forms pre-filled থাকে = বেশি submission কিন্তু কম intent।</p>
+      <p class="obj-desc-bn">Email list বানাতে বা customer contact info নিতে? Instant Form দ্রুত কিন্তু quality কম। Website form slow কিন্তু buyer-দের বেশি পাবে।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">Instant Forms</span>
+        <span class="obj-tag">Website</span>
+        <span class="obj-tag">Messenger</span>
+        <span class="obj-tag">WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="obj-card apppro">
+      <div class="obj-icon">📱</div>
+      <div class="obj-name">App Promotion</div>
+      <div class="obj-bn">অ্যাপ ইনস্টল বাড়ানো</div>
+      <div class="obj-metric">Optimizes → App Installs / In-App Events</div>
+      <p class="obj-desc">Install করে actually use করবে এমন users target করে — শুধু download-and-delete নয়। Post-install event-এ optimize করলে আরও quality user পাওয়া যায়।</p>
+      <p class="obj-desc-bn">App আছে? শুধু install না — purchase বা sign-up event-এ optimize করো। তাহলে active user পাবে, শুধু installer না।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">App Installs</span>
+        <span class="obj-tag">In-App Events</span>
+        <span class="obj-tag">SKAdNetwork</span>
+      </div>
+    </div>
+
+    <div class="obj-card sales">
+      <div class="obj-icon">🛒</div>
+      <div class="obj-name">Sales</div>
+      <div class="obj-bn">সরাসরি বিক্রি করা</div>
+      <div class="obj-metric">Optimizes → Purchases / Add-to-Carts / Custom Events</div>
+      <p class="obj-desc">সবচেয়ে বেশি data দরকার এই objective-এ। Learning Phase থেকে বের হতে প্রতি ad set-এ সপ্তাহে ~৫০টি conversion event লাগে।</p>
+      <p class="obj-desc-bn">Product বেচতে চাও? এটাই objective — কিন্তু সপ্তাহে ৫০টির কম purchase হলে algorithm confused হয়, CPA বেড়ে যায়। Data কম থাকলে Add to Cart-এ optimize করো আগে।</p>
+      <div class="obj-tags">
+        <span class="obj-tag">Purchase</span>
+        <span class="obj-tag">Add to Cart</span>
+        <span class="obj-tag">Pixel</span>
+        <span class="obj-tag">CAPI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive selector -->
+  <div class="obj-selector">
+    <div class="obj-sel-q">🤔 কোন objective বেছে নেব? তোমার লক্ষ্য বলো:</div>
+    <div class="obj-sel-options">
+      <button class="sel-btn" onclick="selectGoal(this, 'nobody')">কেউ আমার brand চেনে না</button>
+      <button class="sel-btn" onclick="selectGoal(this, 'website')">Website-এ visitor আনতে চাই</button>
+      <button class="sel-btn" onclick="selectGoal(this, 'email')">Email list বানাতে চাই</button>
+      <button class="sel-btn" onclick="selectGoal(this, 'sell')">Product সরাসরি বেচতে চাই</button>
+      <button class="sel-btn" onclick="selectGoal(this, 'app')">App install বাড়াতে চাই</button>
+      <button class="sel-btn" onclick="selectGoal(this, 'buzz')">Post-এ like-share চাই</button>
+    </div>
+    <div class="sel-result" id="selResult"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CH 04: STRUCTURE ── -->
+<section class="section" id="structure">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 04</div>
+    <h2 class="ch-title">৩-লেয়ার Campaign Structure</h2>
+    <p class="ch-sub">প্রতিটা Facebook campaign একটা nested hierarchy — Campaign → Ad Set → Ad। কোন setting কোন layer-এ থাকে সেটা না জানলে ঘণ্টার পর ঘণ্টা debug করতে হবে।</p>
+  </div>
+
+  <div class="bn-box">
+    <div class="bn-title">🇧🇩 সহজ কথায়</div>
+    ভাবো একটা ফিল্ম শুটিং: <strong>Campaign</strong> = পুরো ফিল্মের পরিকল্পনা (কী ধরনের ফিল্ম?), <strong>Ad Set</strong> = কোথায় কার কাছে শুটিং হবে (কে দেখবে, কোথায় দেখাবে?), <strong>Ad</strong> = আসল scene — যা দর্শক দেখবে।
+  </div>
+
+  <div class="layers">
+    <!-- Layer 1 -->
+    <div class="layer campaign" id="l1">
+      <div class="layer-head" onclick="toggleLayer('l1')">
+        <div class="layer-left">
+          <div class="layer-index">01</div>
+          <div>
+            <div class="layer-name">Campaign Level</div>
+            <div class="layer-tagline">কৌশল ও লক্ষ্য — "আমরা কী করতে চাই?" | ক্লিক করে দেখো</div>
+          </div>
+        </div>
+        <div class="layer-toggle">∨</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-body-inner">
+          <div class="setting-pill">
+            <div class="setting-key">Objective</div>
+            <div class="setting-val">৬টির একটি — একবার set করলে lock। পরিবর্তন করতে নতুন campaign লাগবে।</div>
+            <div class="setting-bn">সবচেয়ে গুরুত্বপূর্ণ setting — ভেবে বেছে নাও</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Buying Type</div>
+            <div class="setting-val">Auction বা Reserved — create-এর পর পরিবর্তন করা যায় না।</div>
+            <div class="setting-bn">এটাও permanent — create-এর আগে নিশ্চিত হও</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">CBO Budget</div>
+            <div class="setting-val">CBO চালু করলে এখানে budget সেট হয় — FB automatically ad set-এ বিতরণ করে।</div>
+            <div class="setting-bn">ON করলে budget control FB-এর কাছে চলে যায়</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Campaign Name</div>
+            <div class="setting-val">স্পষ্টভাবে নাম দাও — যেমন: "Sales | Cold | Q3-2024"</div>
+            <div class="setting-bn">ভালো নামকরণ পরে manage করা সহজ করে</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Special Ad Category</div>
+            <div class="setting-val">Housing, Credit, Employment, Social issues হলে declare করতে হবে। কিছু targeting restrict হয়।</div>
+            <div class="setting-bn">বাংলাদেশে কম প্রযোজ্য, কিন্তু জানা দরকার</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">A/B Test</div>
+            <div class="setting-val">একটি variable দুটো version-এ test করো। Meta traffic split statistical ভাবে manage করে।</div>
+            <div class="setting-bn">কোনটা ভালো কাজ করে সেটা data দিয়ে জানা যায়</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">↓</div>
+
+    <!-- Layer 2 -->
+    <div class="layer adset" id="l2">
+      <div class="layer-head" onclick="toggleLayer('l2')">
+        <div class="layer-left">
+          <div class="layer-index">02</div>
+          <div>
+            <div class="layer-name">Ad Set Level</div>
+            <div class="layer-tagline">Targeting, placement, bidding — "কার কাছে, কোথায়, কত টাকায়?" | ক্লিক করে দেখো</div>
+          </div>
+        </div>
+        <div class="layer-toggle">∨</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-body-inner">
+          <div class="setting-pill">
+            <div class="setting-key">Audience</div>
+            <div class="setting-val">Demographics, interests, behaviors, Custom Audiences (email list, pixel), Lookalikes (1–10%).</div>
+            <div class="setting-bn">কাদের দেখাবে — বয়স, আগ্রহ, বা আগের visitor-দের?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Placements</div>
+            <div class="setting-val">Advantage+ (auto) বা Manual: Feed, Reels, Stories, Right Column, Marketplace, Audience Network, Messenger.</div>
+            <div class="setting-bn">কোথায় দেখাবে — Feed, Reels, নাকি সব জায়গায়?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Budget (CBO OFF)</div>
+            <div class="setting-val">CBO বন্ধ থাকলে এখানে Daily বা Lifetime budget সেট হয়। প্রতিটা ad set আলাদাভাবে খরচ করে।</div>
+            <div class="setting-bn">Manual budget control — তুমিই ঠিক করো কোনটায় কত</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Schedule</div>
+            <div class="setting-val">Start/end date বা always-on। Day parting (নির্দিষ্ট ঘণ্টায়) শুধু Lifetime budget-এ।</div>
+            <div class="setting-bn">কখন চলবে — সারাদিন নাকি নির্দিষ্ট সময়ে?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Frequency Cap</div>
+            <div class="setting-val">এখানেই Frequency Control সেট হয়। Time window + max impressions per user নির্ধারণ করো।</div>
+            <div class="setting-bn">একজন user সর্বোচ্চ কতবার দেখবে — এই layer-এই ঠিক হয়</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Optimization Goal</div>
+            <div class="setting-val">FB কোন event-এর জন্য optimize করবে — Conversions, Reach, Link Clicks, ThruPlay ইত্যাদি।</div>
+            <div class="setting-bn">Facebook-কে বলো — তুমি exactly কী চাও?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Bid Strategy</div>
+            <div class="setting-val">Lowest Cost (default), Cost Cap (avg CPA target), Bid Cap (auction-এ max), Min ROAS.</div>
+            <div class="setting-bn">কত দামে result চাও — সস্তা নাকি নির্দিষ্ট target?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Attribution Window</div>
+            <div class="setting-val">1-day click, 7-day click, 1-day view, বা 7-day click + 1-day view। কোন conversion count হবে সেটা নির্ধারণ করে।</div>
+            <div class="setting-bn">Ad দেখার কতদিন পরের purchase count করবে?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Conversion Location</div>
+            <div class="setting-val">Website, App, Messenger, WhatsApp, Instagram DM, বা On-Facebook Shops।</div>
+            <div class="setting-bn">কোথায় conversion হবে — website নাকি chat-এ?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">↓</div>
+
+    <!-- Layer 3 -->
+    <div class="layer ad" id="l3">
+      <div class="layer-head" onclick="toggleLayer('l3')">
+        <div class="layer-left">
+          <div class="layer-index">03</div>
+          <div>
+            <div class="layer-name">Ad Level</div>
+            <div class="layer-tagline">আসল creative — মানুষ feed-এ যা দেখে | ক্লিক করে দেখো</div>
+          </div>
+        </div>
+        <div class="layer-toggle">∨</div>
+      </div>
+      <div class="layer-body">
+        <div class="layer-body-inner">
+          <div class="setting-pill">
+            <div class="setting-key">Format</div>
+            <div class="setting-val">Single Image, Single Video, Carousel (১০টি card পর্যন্ত), Collection, Instant Experience, বা Slideshow।</div>
+            <div class="setting-bn">কী ধরনের ad দেখাবে — ছবি, ভিডিও, নাকি একাধিক?</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Primary Text</div>
+            <div class="setting-val">মূল ad copy। ১২৫ char-এর পরে "See More" দেখায়। ৫টা পর্যন্ত variation দেওয়া যায় Advantage+ testing-এর জন্য।</div>
+            <div class="setting-bn">Ad-এর মূল লেখা — সংক্ষিপ্ত ও আকর্ষণীয় রাখো</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Headline</div>
+            <div class="setting-val">Link card-এর bold text। Conversion-এর জন্য সবচেয়ে critical — একাধিক version test করো।</div>
+            <div class="setting-bn">মোটা হরফে যা দেখায় — এটাই মানুষ প্রথমে পড়ে</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Description</div>
+            <div class="setting-val">Card-এর secondary text। সবসময় দেখায় না — FB ঠিক করে কখন show করবে।</div>
+            <div class="setting-bn">Optional — FB নিজেই decide করে দেখাবে কি না</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Destination URL</div>
+            <div class="setting-val">Landing page। UTM params যোগ করো GA tracking-এর জন্য, Pixel data-র পাশাপাশি।</div>
+            <div class="setting-bn">Click করলে কোথায় যাবে — সঠিক page দাও</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">CTA Button</div>
+            <div class="setting-val">Shop Now, Learn More, Sign Up, Get Quote, Book Now, Contact Us — intent-এর সাথে মিলিয়ে বেছে নাও।</div>
+            <div class="setting-bn">Button-এর লেখা — goal অনুযায়ী সঠিকটা বেছে নাও</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Identity</div>
+            <div class="setting-val">কোন FB Page ও Instagram account থেকে ad চলবে। Social proof (like count) এটার উপর নির্ভর করে।</div>
+            <div class="setting-bn">কার নামে ad — Page সঠিক না হলে trust কমে</div>
+          </div>
+          <div class="setting-pill">
+            <div class="setting-key">Tracking</div>
+            <div class="setting-val">Facebook Pixel, Conversion API (server-side), বা App SDK। iOS 14+ signal gap পূরণ করতে CAPI ব্যবহার করো।</div>
+            <div class="setting-bn">Data tracking — Pixel + CAPI একসাথে ব্যবহার করলে সবচেয়ে ভালো</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top:24px;">
+    <span class="callout-icon">🔥</span>
+    <div><strong>গুরুত্বপূর্ণ:</strong> Auction performance-এ Creative (Ad Level) ৬০–৭০% ভূমিকা রাখে। দুর্দান্ত creative সাধারণ audience-কে হারিয়ে দেয়। Targeting-এ অতিরিক্ত সময় না দিয়ে creative-এ invest করো।</div>
+  </div>
+  <div class="callout warn" style="margin-top:12px;">
+    <span class="callout-icon">⚠️</span>
+    <div><strong>সাবধানতা:</strong> Launch-এর পরে Objective পরিবর্তন করলে campaign-এর সব learning data reset হয়। কংক্রিটের মতো — ঢালার আগে সঠিকভাবে মিশাও।</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CH 05: CBO ── -->
+<section class="section" id="cbo">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 05</div>
+    <h2 class="ch-title">CBO — Campaign Budget Optimization</h2>
+    <p class="ch-sub">CBO হলো একটা switch — এটা on করলে budget distribution-এর control তোমার হাত থেকে Facebook-এর algorithm-এর কাছে চলে যায়।</p>
+  </div>
+
+  <div class="bn-box">
+    <div class="bn-title">🇧🇩 সহজ কথায়</div>
+    <strong>CBO OFF:</strong> তুমি নিজে প্রতিটা Ad Set-এ আলাদা budget দাও (যেমন: A-তে ১০০ টাকা, B-তে ১০০ টাকা)।<br>
+    <strong>CBO ON:</strong> মোট ৩০০ টাকা Campaign-এ দাও — Facebook নিজেই ঠিক করে কোনটায় কত দেবে, যেটা ভালো perform করছে তাতে বেশি দেয়।
+  </div>
+
+  <div class="cbo-grid">
+    <div class="cbo-card without">
+      <div class="cbo-head">
+        <div class="cbo-mode">CBO OFF — Manual</div>
+        <div class="cbo-title">🕹️ তুমি Budget-এর Boss</div>
+        <div class="cbo-sub">Budget set at Ad Set level — প্রতিটা ad set আলাদাভাবে নিজের budget খরচ করে।</div>
+        <div class="cbo-bn">তুমি manually প্রতিটা audience-এ আলাদা টাকা বরাদ্দ করছো।</div>
+      </div>
+      <div class="cbo-visual">
+        <div class="vis-label">Spend distribution (তুমি decide করো):</div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set A</span>
+          <div class="b-track"><div class="b-fill" style="width:33%;background:var(--pink);"></div></div>
+          <span class="b-amount">$10</span>
+        </div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set B</span>
+          <div class="b-track"><div class="b-fill" style="width:33%;background:var(--pink);"></div></div>
+          <span class="b-amount">$10</span>
+        </div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set C</span>
+          <div class="b-track"><div class="b-fill" style="width:33%;background:var(--pink);"></div></div>
+          <span class="b-amount">$10</span>
+        </div>
+      </div>
+      <ul class="cbo-points">
+        <li class="cbo-point"><span class="indicator">•</span>প্রতিটা ad set-এ আলাদা budget — তুমি manually set করো</li>
+        <li class="cbo-point"><span class="indicator">•</span>মোট খরচ = সব ad set-এর budget-এর সমষ্টি। কোনো pooling নেই।</li>
+        <li class="cbo-point"><span class="indicator">•</span>Testing-এর জন্য সেরা — প্রতিটা audience-এ equal spend নিশ্চিত</li>
+        <li class="cbo-point"><span class="indicator">•</span>ঝুঁকি: হারানো ad set-এও টাকা যাচ্ছে, winner budget-capped হতে পারে</li>
+        <li class="cbo-point"><span class="indicator">•</span>বেশি management দরকার — নিজে monitor করে shift করতে হয়</li>
+        <li class="cbo-point"><span class="indicator">•</span>Audience overlap নিয়ে চিন্তা থাকলে এটাই ভালো</li>
+      </ul>
+    </div>
+
+    <div class="cbo-card with">
+      <div class="cbo-head">
+        <div class="cbo-mode">CBO ON — Automated</div>
+        <div class="cbo-title">🤖 Facebook-এর Algorithm Decides</div>
+        <div class="cbo-sub">Campaign level-এ একটা budget — FB real-time-এ ad set-গুলোতে spend বিতরণ করে সবচেয়ে efficient result খুঁজে।</div>
+        <div class="cbo-bn">Facebook নিজেই বুঝে নেয় কোন audience-এ বেশি invest করলে বেশি ফল আসবে।</div>
+      </div>
+      <div class="cbo-visual">
+        <div class="vis-label">Spend distribution (FB decide করে, performance দেখে):</div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set A</span>
+          <div class="b-track"><div class="b-fill" style="width:65%;background:var(--green);"></div></div>
+          <span class="b-amount">$19</span>
+        </div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set B</span>
+          <div class="b-track"><div class="b-fill" style="width:23%;background:var(--green);"></div></div>
+          <span class="b-amount">$7</span>
+        </div>
+        <div class="budget-row">
+          <span class="b-label">Ad Set C</span>
+          <div class="b-track"><div class="b-fill" style="width:12%;background:var(--green);"></div></div>
+          <span class="b-amount">$4</span>
+        </div>
+      </div>
+      <ul class="cbo-points">
+        <li class="cbo-point"><span class="indicator">•</span>একটা campaign budget সব ad set-এ dynamically বিতরণ হয়</li>
+        <li class="cbo-point"><span class="indicator">•</span>FB যে ad set-এ সবচেয়ে সস্তায় result পাচ্ছে সেখানে বেশি দেয়</li>
+        <li class="cbo-point"><span class="indicator">•</span>Scale করলে সাধারণত blended CPA কম হয়</li>
+        <li class="cbo-point"><span class="indicator">•</span>ঝুঁকি: একটা ad set সব টাকা নিয়ে নিলে বাকিরা data পায় না</li>
+        <li class="cbo-point"><span class="indicator">•</span>Ad Set Spending Limits দিয়ে minimum floor রাখা যায়</li>
+        <li class="cbo-point"><span class="indicator">•</span>৩+ validated ad set থাকলে এবং scale করতে চাইলে এটাই সেরা</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="comp-table">
+    <table>
+      <thead>
+        <tr>
+          <th style="color:var(--muted);">Setting / আচরণ</th>
+          <th class="pink-h">CBO ছাড়া</th>
+          <th class="green-h">CBO সহ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Budget কোথায় সেট হয়</td>
+          <td><span class="badge-pill badge-muted">Ad Set level-এ</span></td>
+          <td><span class="badge-pill badge-green">Campaign level-এ</span></td>
+        </tr>
+        <tr>
+          <td>Budget কে control করে</td>
+          <td>তুমি (manually)</td>
+          <td>Facebook algorithm</td>
+        </tr>
+        <tr>
+          <td>Spend flexibility</td>
+          <td>Fixed per ad set</td>
+          <td>Dynamic reallocation</td>
+        </tr>
+        <tr>
+          <td>Testing-এর জন্য</td>
+          <td><span class="badge-pill badge-green">ভালো — equal control</span></td>
+          <td><span class="badge-pill badge-muted">কম ভালো — FB winner বেছে নেয়</span></td>
+        </tr>
+        <tr>
+          <td>Scaling-এর জন্য</td>
+          <td><span class="badge-pill badge-muted">Manual effort লাগে</span></td>
+          <td><span class="badge-pill badge-green">ভালো — auto-optimize করে</span></td>
+        </tr>
+        <tr>
+          <td>Audience starvation ঝুঁকি</td>
+          <td>কম</td>
+          <td>বেশি, Spending Limits ছাড়া</td>
+        </tr>
+        <tr>
+          <td>কখন ব্যবহার করবে</td>
+          <td>৩-এর কম audience test করলে</td>
+          <td>৩+ proven ad set scale করলে</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info" style="margin-top:22px;">
+    <span class="callout-icon">🧠</span>
+    <div><strong>Pro move:</strong> CBO চালু করো + Ad Set Spending Limits সেট করো। Minimum spend floor রাখলে test audience-গুলো সম্পূর্ণ starve হবে না, আবার winner-ও বেশি পাবে।</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CH 06: QUIZ ── -->
+<section class="section" id="quiz">
+  <div class="ch-header">
+    <div class="ch-label">Chapter 06</div>
+    <h2 class="ch-title">Knowledge Check — কতটুকু শিখলে?</h2>
+    <p class="ch-sub">৬টি প্রশ্ন। Surface-level না — real technical understanding যাচাই করবে। মনোযোগ দিয়ে পড়লে এগুলো answer করা satisfying হবে।</p>
+  </div>
+
+  <div class="quiz-shell">
+    <div class="quiz-top">
+      <div class="quiz-meta" id="quizMeta">প্রশ্ন ১ / ৬</div>
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-fill" id="quizProg" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="quizBody">
+      <div class="quiz-body">
+        <div class="q-text" id="qText"></div>
+        <div class="q-bn" id="qBn"></div>
+        <div class="q-opts" id="qOpts"></div>
+        <div class="q-feedback" id="qFeedback"></div>
+        <div class="q-actions">
+          <div class="q-score-text" id="qScoreText"></div>
+          <button class="btn-next" id="btnNext" onclick="nextQ()">পরের প্রশ্ন →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-result" id="quizResult" style="display:none;">
+      <div class="result-score-ring">
+        <div class="result-num" id="rNum">0/6</div>
+        <div class="result-denom" id="rPct">—</div>
+      </div>
+      <div class="result-msg" id="rMsg"></div>
+      <div class="result-sub" id="rSub"></div>
+      <button class="btn-retry" onclick="restartQuiz()">↺ আবার চেষ্টা করো</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>FB Ads মাস্টারক্লাস বাংলা · Campaign → Ad Set → Ad · ৩টি layer মনে রেখো 🎯</p>
+  <p style="margin-top:8px;color:var(--subtle);">শিক্ষামূলক গাইড — Meta Platforms, Inc.-এর সাথে কোনো সম্পর্ক নেই।</p>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('prog').style.width = pct + '%';
+});
+
+// Layer toggles
+function toggleLayer(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// Objective selector
+const goalMap = {
+  nobody: {
+    obj: 'Awareness', icon: '📣',
+    explain: '<strong>Awareness</strong> objective বেছে নাও। কেউ চেনে না এমন brand নিয়ে সরাসরি Sales campaign চালানো মানে অপরিচিত মানুষকে বিয়ের প্রস্তাব দেওয়া। আগে reach তৈরি করো, তারপর সেই warm audience-কে retarget করো।'
+  },
+  website: {
+    obj: 'Traffic', icon: '🚦',
+    explain: '<strong>Traffic</strong> objective — কিন্তু optimization event হিসেবে <em>Landing Page Views (LPV)</em> বেছে নাও, শুধু Link Clicks না। LPV মানে মানুষ click করে সত্যিই page-এ গেছে — ভুলক্রমে click করা মানুষ count হয় না।'
+  },
+  email: {
+    obj: 'Leads', icon: '📋',
+    explain: '<strong>Leads</strong> objective। Volume চাইলে Instant Forms ব্যবহার করো (pre-filled = কম friction = বেশি submission)। Quality চাইলে Website conversion ব্যবহার করো — real form পূরণ করা মানুষ বেশি intentional buyer।'
+  },
+  sell: {
+    obj: 'Sales', icon: '🛒',
+    explain: '<strong>Sales</strong> objective। সতর্কতা: সপ্তাহে ৫০+ purchase দরকার Learning Phase থেকে বের হতে। কম থাকলে Add to Cart-এ optimize করো আগে, তারপর gradually purchase-এ যাও।'
+  },
+  app: {
+    obj: 'App Promotion', icon: '📱',
+    explain: '<strong>App Promotion</strong> objective। শুধু Install-এ optimize করো না — post-install event (purchase, sign-up) সেট করো। Install-optimize করলে যারা download করে delete করে তাদের পাবে।'
+  },
+  buzz: {
+    obj: 'Engagement', icon: '💬',
+    explain: '<strong>Engagement</strong> objective। Sub-goal সঠিক বেছে নাও: like/share চাইলে "Post Engagement", watch time চাইলে "Video Views", DM চাইলে "Messaging"। প্রতিটা sub-goal আলাদা মানুষ target করে।'
+  }
+};
+
+function selectGoal(btn, goal) {
+  document.querySelectorAll('.sel-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const g = goalMap[goal];
+  const el = document.getElementById('selResult');
+  el.innerHTML = `${g.icon} <strong>বেছে নাও: ${g.obj}</strong> — ${g.explain}`;
+  el.className = 'sel-result show';
+}
+
+// Quiz data
+const qs = [
+  {
+    q: 'Reserved buying type-এ কোন ২টি Objective পাওয়া যায়?',
+    bn: 'Reserved campaign বানাতে গেলে Objective selection-এ ঠিক কোন দুটো option দেখাবে?',
+    opts: [
+      'Awareness এবং Traffic',
+      'Awareness এবং Engagement',
+      'Leads এবং Sales',
+      'Traffic এবং Engagement'
+    ],
+    ans: 1,
+    exp: '✅ Awareness এবং Engagement। Reserved buying type শুধু brand-level objectives support করে। Traffic, Leads, App Promotion বা Sales পাওয়া যায় না — কারণ Reserved-এর core purpose হলো guaranteed reach ও brand awareness, performance-driven conversions না।'
+  },
+  {
+    q: 'Frequency Cap কোন Layer-এ সেট করা হয় এবং কোন Optimization goal-এ এটি manually available?',
+    bn: 'Campaign structure-এ Frequency Control কোথায় বসে, এবং কোন goal বেছে নিলে এটা পাওয়া যায়?',
+    opts: [
+      'Campaign level-এ, Sales objective-এ',
+      'Ad level-এ, Traffic objective-এ',
+      'Ad Set level-এ, Reach বা Impressions optimize করলে',
+      'Campaign level-এ, সব objective-এ'
+    ],
+    ans: 2,
+    exp: '✅ Ad Set level-এ, এবং শুধুমাত্র Reach বা Impressions-এ optimize করলে manually Frequency Cap set করা যায়। Conversion optimize করলে Facebook নিজেই frequency manage করে — manually control দেওয়া হয় না। Reserved buying-এ Reach & Frequency tool-এ frequency আরও predictably control করা যায়।'
+  },
+  {
+    q: 'তোমার Sales campaign-এ ad set প্রতি সপ্তাহে ~২০টি purchase পাচ্ছে এবং CPAs erratic। সবচেয়ে সম্ভাব্য কারণ কী?',
+    bn: 'Learning Phase-এ আটকে আছো মনে হচ্ছে, CPA ঠিক নেই। সমস্যাটা কোথায়?',
+    opts: [
+      'Creative খারাপ',
+      'CBO সব budget নিয়ে নিচ্ছে',
+      'Conversion data অপর্যাপ্ত — ৫০ events/week দরকার Learning Phase ঠিকভাবে exit করতে',
+      'Bid cap অনেক বেশি'
+    ],
+    ans: 2,
+    exp: '✅ Conversion volume কম। Algorithm-এর সপ্তাহে ~৫০টি optimization event দরকার stable delivery pattern খুঁজে পেতে। ২০ purchase-এ এখনো broadly sample করছে, consistent pattern পায়নি। সমাধান: ad set consolidate করো, Add to Cart-এ switch করো, অথবা budget বাড়াও।'
+  },
+  {
+    q: 'CBO চালু আছে, ৩টি ad set। ৫ দিন পরে Ad Set A = $180, B = $15, C = $5 পেয়েছে। এর সঠিক ব্যাখ্যা কী?',
+    bn: 'CBO-তে budget এত unequally distribute হলো কেন? এটা কি problem?',
+    opts: [
+      'B আর C broken — support contact করো',
+      'Facebook detect করেছে Ad Set A সবচেয়ে efficiently result দিচ্ছে, তাই algorithm বেশি দিয়েছে',
+      'B এবং C-তে আলাদাভাবে budget সেট করতে হবে',
+      'Campaign-এ bug আছে'
+    ],
+    ans: 1,
+    exp: '✅ এটাই CBO-র designed behavior। Algorithm Ad Set A-তে সবচেয়ে কম cost-এ result পাচ্ছে, তাই dynamically বেশি budget সেখানে দিয়েছে। B এবং C যদি data পেতে হয়, Ad Set Spending Limits (minimum spend floor) set করো যাতে সম্পূর্ণ starve না হয়।'
+  },
+  {
+    q: 'Attribution window "7-day click, 1-day view" সেট করা। কেউ Monday-তে ad দেখল (click করেনি), Tuesday-তে directly website গেল, Wednesday-তে কিনল। এই purchase count হবে কি?',
+    bn: 'View attribution কতদিন? Click করেনি, তাহলে কোন window apply হবে?',
+    opts: [
+      'হ্যাঁ — 7-day click window cover করে',
+      'হ্যাঁ — 1-day view window-এ পড়ে',
+      'না — 1-day view window Monday-তে শেষ হয়েছে, Wednesday-তে কেনা count হবে না',
+      'না — click না করলে কোনো attribution হয় না'
+    ],
+    ans: 2,
+    exp: '✅ না — 1-day view window expired। Monday-তে ad দেখা হয়েছে, view attribution মাত্র ১ দিন, তাই Tuesday পর্যন্তই count হতো। Wednesday-র purchase বাদ পড়ে যাবে। 7-day click window irrelevant কারণ click করেনি। এজন্য Facebook reporting আর GA-র numbers প্রায়ই মেলে না।'
+  },
+  {
+    q: 'Instant Forms দিয়ে অনেক Lead আসছে কিন্তু sales team বলছে quality খুব খারাপ। সবচেয়ে likely কারণ কী?',
+    bn: 'Form submission বেশি হচ্ছে, কিন্তু সেই মানুষগুলো আসলে interested না। কেন?',
+    opts: [
+      'Audience targeting অনেক narrow',
+      'Instant Forms-এ profile data pre-filled থাকে — কম friction মানে autopilot-এ submit, সত্যিকারের intent কম',
+      'Pixel misconfigured',
+      'CBO wrong audience target করছে'
+    ],
+    ans: 1,
+    exp: '✅ Classic Instant Form সমস্যা। Pre-filled data মানে মানুষ ভাববে না, শুধু tap করবে Submit। Fix: (১) Qualifying question যোগ করো যেটা manually টাইপ করতে হয়, (২) "Higher Intent" form type ব্যবহার করো যেটায় একটা review step আছে, (৩) Website-এ real form ব্যবহার করো বেশি intent-এর জন্য।'
+  }
+];
+
+let cur = 0, score = 0, answered = false;
+
+function loadQ() {
+  const q = qs[cur];
+  document.getElementById('quizMeta').textContent = `প্রশ্ন ${cur+1} / ${qs.length}`;
+  document.getElementById('quizProg').style.width = ((cur)/qs.length*100) + '%';
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qBn').textContent = q.bn;
+  document.getElementById('qScoreText').textContent = cur > 0 ? `${score}/${cur} সঠিক` : '';
+
+  const optsEl = document.getElementById('qOpts');
+  optsEl.innerHTML = '';
+  ['A','B','C','D'].forEach((letter, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = `<span class="q-opt-letter">${letter}</span>${q.opts[i]}`;
+    btn.onclick = () => checkAnswer(i, btn, q);
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById('qFeedback');
+  fb.className = 'q-feedback';
+  fb.textContent = '';
+  document.getElementById('btnNext').className = 'btn-next';
+  answered = false;
+}
+
+function checkAnswer(idx, btn, q) {
+  if (answered) return;
+  answered = true;
+
+  document.querySelectorAll('.q-opt').forEach((o, i) => {
+    o.style.cursor = 'default';
+    o.onclick = null;
+    if (i === q.ans) o.classList.add('correct');
+  });
+
+  const fb = document.getElementById('qFeedback');
+  if (idx === q.ans) {
+    score++;
+    btn.classList.add('correct');
+    fb.innerHTML = q.exp;
+    fb.className = 'q-feedback show win';
+  } else {
+    btn.classList.add('wrong');
+    fb.innerHTML = `❌ ${q.exp}`;
+    fb.className = 'q-feedback show fail';
+  }
+
+  document.getElementById('qScoreText').textContent = `${score}/${cur+1} সঠিক`;
+
+  if (cur < qs.length - 1) {
+    document.getElementById('btnNext').className = 'btn-next show';
+  } else {
+    setTimeout(showResult, 900);
+  }
+}
+
+function nextQ() { cur++; loadQ(); }
+
+function showResult() {
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round(score/qs.length*100);
+  document.getElementById('rNum').textContent = `${score}/${qs.length}`;
+  document.getElementById('rPct').textContent = `${pct}%`;
+
+  let msg, sub;
+  if (pct >= 83) {
+    msg = '🏆 দুর্দান্ত! তুমি সত্যিই বুঝেছ।';
+    sub = 'Technical detail-গুলো মাথায় গেছে। এখন গিয়ে ads চালাও — সফল হবে।';
+  } else if (pct >= 50) {
+    msg = '👏 ভালো চেষ্টা! ভিত্তি তৈরি হচ্ছে।';
+    sub = 'Core concept ঠিক আছে। যেগুলো ভুল হয়েছে সেই chapter আবার পড়ো — দ্রুত clear হবে।';
+  } else {
+    msg = '📚 আরেকটু পড়তে হবে!';
+    sub = 'Paid media-তে detail গুলো important — সময় নিয়ে প্রতিটা chapter আবার পড়ো। Investment-টা সার্থক হবে।';
+  }
+  document.getElementById('rMsg').textContent = msg;
+  document.getElementById('rSub').textContent = sub;
+  document.getElementById('quizProg').style.width = '100%';
+}
+
+function restartQuiz() {
+  cur = 0; score = 0; answered = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  loadQ();
+}
+
+loadQ();
+</script>
+</body>
+</html>
